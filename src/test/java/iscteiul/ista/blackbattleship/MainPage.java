@@ -35,6 +35,12 @@ public class MainPage {
      * This method encapsulates the interaction with the popup element.
      */
     public void closePopUp() {
-        cookieAllowButton.click();
+        try {
+            if (cookieAllowButton.isDisplayed()) {
+                cookieAllowButton.click();
+            }
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            // O popup não apareceu.
+        }
     }
 }
