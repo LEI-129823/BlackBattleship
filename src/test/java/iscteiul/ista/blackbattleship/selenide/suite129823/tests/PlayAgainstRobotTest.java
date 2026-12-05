@@ -7,6 +7,8 @@ import io.qameta.allure.Story;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static com.codeborne.selenide.Selenide.page;
+
 @Feature("Jogar contra o robô")
 @Story("Arranque da partida")
 class PlayAgainstRobotTest implements Suite129823Lifecycle {
@@ -18,6 +20,6 @@ class PlayAgainstRobotTest implements Suite129823Lifecycle {
                 .typeNickname("Pedro129823")
                 .confirm();
 
-        new GameRoomPage().shouldBeOpen();
+        page(GameRoomPage.class).shouldBeOpen();
     }
 }

@@ -1,5 +1,6 @@
 package iscteiul.ista.blackbattleship.selenide.suite129823.tests;
 
+import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.logevents.SelenideLogger;
 import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterEach;
@@ -14,6 +15,7 @@ interface Suite129823Lifecycle {
 
     @BeforeEach
     default void registerAllureListener() {
+        Configuration.timeout = 10_000;
         SelenideLogger.addListener(ALLURE_LISTENER, new AllureSelenide());
     }
 
