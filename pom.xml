@@ -15,6 +15,9 @@
     <maven.compiler.source>23</maven.compiler.source>
     <junit.version>6.0.3</junit.version>    <aspectj.version>1.9.24</aspectj.version>
     <allure.version>2.35.1</allure.version>
+    <selenide.version>7.6.0</selenide.version>
+    <selenium.version>4.26.0</selenium.version>
+    <aspectj.version>1.9.24</aspectj.version>
 </properties>
 
     <dependencyManagement>
