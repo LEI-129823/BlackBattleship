@@ -1,6 +1,7 @@
 package iscteiul.ista.blackbattleship;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -34,7 +35,8 @@ public class UserStory3 extends UserStory2 {
         // O jogo só aceita disparos quando mostra "Attack your opponent!" (vez do jogador).
         new WebDriverWait(driver, Duration.ofSeconds(30)).until(
                 d -> d.findElement(By.tagName("body")).getText().contains("Attack your opponent"));
-        cell(row, column).click();
+        // O jogo reage ao clique na célula <td>; o clique nativo cai no SVG interior e não é registado.
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", cell(row, column));
         pause(1000);
     }
 
