@@ -38,6 +38,7 @@ public class NicknameDialog {
 
     @Step("Escrever o nickname {nickname}")
     public NicknameDialog typeNickname(String nickname) {
+        dialog.shouldBe(visible);
         nicknameInput.shouldBe(visible).setValue(nickname);
         return this;
     }
