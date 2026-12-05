@@ -72,3 +72,60 @@ João Dimitry Tassano Rebelo (LEI-131056): https://youtu.be/p3Dt4JdVMWg
 **Resultado esperado.** A interface indica que o navio foi destruído quando o disparo atinge a última posição intacta.
 
 [Issue #4](https://github.com/LEI-129823/BlackBattleship/issues/4)
+
+### 5 — Escolher um nickname antes de jogar (129823)
+
+**Pré-condição.** O jogador tem acesso à Internet e está na página inicial do jogo.
+
+**Passos de teste**
+
+1. Carregar em "Play vs robot".
+2. Verificar que aparece o diálogo "Who are you?" e que o botão Continue está desativado.
+3. Escrever um nickname válido.
+4. Verificar que o botão Continue passa a estar ativo.
+
+**Resultado esperado.** O jogador só consegue avançar depois de indicar um nickname válido.
+
+Testes: `NicknameValidationTest` (Selenide, suite 129823) e `UserStory1Test` (Selenium). [Issue #10](https://github.com/LEI-129823/BlackBattleship/issues/10)
+
+### 6 — Iniciar uma partida contra o robô (129823)
+
+**Pré-condição.** O jogador está na página inicial e já indicou um nickname válido.
+
+**Passos de teste**
+
+1. Carregar em "Play vs robot" e confirmar o nickname.
+2. Esperar que seja aberta a sala de jogo.
+3. Verificar que são apresentados dois tabuleiros: o do jogador, com a frota já posicionada, e o do adversário.
+
+**Resultado esperado.** A partida contra o robô começa e a sala de jogo mostra os dois tabuleiros.
+
+Testes: `PlayAgainstRobotTest` (Selenide, suite 129823) e `UserStory2Test` (Selenium). [Issue #10](https://github.com/LEI-129823/BlackBattleship/issues/10)
+
+### 7 — Disparar sobre o tabuleiro adversário (129823)
+
+**Pré-condição.** Foi iniciada uma partida contra o robô.
+
+**Passos de teste**
+
+1. Esperar pela vez do jogador, indicada pela mensagem "Attack your opponent".
+2. Disparar sobre uma célula do tabuleiro adversário.
+3. Verificar que o disparo fica registado nessa célula.
+
+**Resultado esperado.** O disparo do jogador é registado na célula escolhida do tabuleiro adversário.
+
+Testes: `FireShotTest` (Selenide, suite 129823) e `UserStory3Test` (Selenium). [Issue #10](https://github.com/LEI-129823/BlackBattleship/issues/10)
+
+### 8 — Consultar os modos de jogo e o ranking (129823)
+
+**Pré-condição.** O jogador tem acesso à Internet e abre a página inicial do jogo.
+
+**Passos de teste**
+
+1. Verificar que o título da página é "Battleship Online".
+2. Confirmar que estão disponíveis os quatro modos de jogo: jogar com um amigo, jogar contra o robô, criar um torneio e jogar online.
+3. Confirmar que o ranking é apresentado, com a ligação "See all".
+
+**Resultado esperado.** A página inicial apresenta os modos de jogo e o ranking.
+
+Testes: `HomePageModesTest` (Selenide, suite 129823) e `UserStory4Test` (Selenium). [Issue #10](https://github.com/LEI-129823/BlackBattleship/issues/10)
