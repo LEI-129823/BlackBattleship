@@ -1,8 +1,12 @@
 package iscteiul.ista.blackbattleship;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 /**
  * Page Object da User Story 3: <em>"Como jogador, quero disparar sobre a grelha do adversário."</em>
@@ -27,8 +31,11 @@ public class UserStory3 extends UserStory2 {
      * @param column coluna (0 a 9)
      */
     public void fireAt(int row, int column) {
+        // O jogo só aceita disparos quando mostra "Attack your opponent!" (vez do jogador).
+        new WebDriverWait(driver, Duration.ofSeconds(30)).until(
+                d -> d.findElement(By.tagName("body")).getText().contains("Attack your opponent"));
         cell(row, column).click();
-        pause(2000);
+        pause(1000);
     }
 
     /**
@@ -37,8 +44,14 @@ public class UserStory3 extends UserStory2 {
      * @return {@code true} se a célula do adversário já mostra o resultado do disparo
      */
     public boolean isShotRegistered(int row, int column) {
-        String cls = cell(row, column).findElement(By.cssSelector("svg")).getAttribute("class");
-        return cls != null && cls.contains("hit");
+        try {
+            return new WebDriverWait(driver, Duration.ofSeconds(10)).until(d -> {
+                String cls = cell(row, column).findElement(By.cssSelector("svg")).getAttribute("class");
+                return cls != null && cls.contains("hit");
+            });
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 
     private WebElement cell(int row, int column) {
