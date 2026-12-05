@@ -1,0 +1,382 @@
+{
+  "id": "00a2737d-197b-41c5-99b5-1e0b643e388f",
+  "version": "2.0",
+  "name": "TestSuite_131056",
+  "url": "https://papergames.io",
+  "tests": [{
+    "id": "64731d3f-6965-49cc-b216-5683aa5bfbdb",
+    "name": "UserStoryTest1",
+    "commands": [{
+      "id": "30139f6e-9ec0-45b7-8724-d15d07dac2c4",
+      "comment": "Abrir a página inicial da batalha naval.",
+      "command": "open",
+      "target": "/en/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "f1663d8a-e61d-422b-8e25-49a23a91f67b",
+      "comment": "Configurar as dimensões da janela do navegador.",
+      "command": "setWindowSize",
+      "target": "550x692",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "9275d29a-fb33-493c-8210-79971a3e320f",
+      "comment": "Selecionar o jogo da batalha naval.",
+      "command": "click",
+      "target": "css=.game-item:nth-child(1) .img-fluid",
+      "targets": [
+        ["css=.game-item:nth-child(1) .img-fluid", "css:finder"],
+        ["xpath=//img[@alt='Battleship']", "xpath:img"],
+        ["xpath=//img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7e58d1bf-aac2-47b2-91ba-65205a24fb09",
+      "comment": "Deslocar a página para o início.",
+      "command": "runScript",
+      "target": "window.scrollTo(0,0)",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "fdfc999f-da41-4ba9-985e-c483ffffdf68",
+      "comment": "Selecionar a secção informativa do jogo.",
+      "command": "click",
+      "target": "css=.section .col-12",
+      "targets": [
+        ["css=.section .col-12", "css:finder"],
+        ["xpath=//section/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "534198d1-f2a9-44ce-ab55-29506b7759b6",
+      "comment": "Verificar o título da secção de regras.",
+      "command": "verifyText",
+      "target": "css=.cms-content > h2:nth-child(2)",
+      "targets": [
+        ["css=.cms-content > h2:nth-child(2)", "css:finder"],
+        ["xpath=//h2", "xpath:position"],
+        ["xpath=//h2[contains(.,'Rules of Battleship game online')]", "xpath:innerText"]
+      ],
+      "value": "Rules of Battleship game online"
+    }, {
+      "id": "aa57f655-662a-4631-98fe-3c45ebd5c0cf",
+      "comment": "Verificar se o título da secção de regras é apresentado.",
+      "command": "assertText",
+      "target": "xpath=//h2[normalize-space()='Rules of Battleship game online']",
+      "targets": [],
+      "value": "Rules of Battleship game online"
+    }, {
+      "id": "5a33c515-4cd7-401d-8f92-4b0b85516d0d",
+      "comment": "Verificar que as regras explicam as dimensões do tabuleiro da batalha naval.",
+      "command": "assertElementPresent",
+      "target": "xpath=//p[contains(.,'10x10')]",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "041e5521-ec01-41d7-9aa2-d22689903f4d",
+      "comment": "Verificar que as regras explicam a condição de vitória da partida.",
+      "command": "assertElementPresent",
+      "target": "xpath=//p[contains(.,'fleet') and contains(.,'win')]",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "7d48281f-cb0c-44a8-a8e0-00c4e25df880",
+    "name": "UserStoryTest2",
+    "commands": [{
+      "id": "1a7e160c-54e8-4e4e-8831-b97e071f1518",
+      "comment": "Abrir a página inicial da batalha naval.",
+      "command": "open",
+      "target": "/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "15b8ad6e-152d-4313-868b-6ed7a37b5ca2",
+      "comment": "Configurar as dimensões da janela do navegador.",
+      "command": "setWindowSize",
+      "target": "748x692",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "68f4e548-674e-4923-9715-a256530d1599",
+      "comment": "Iniciar o jogo da batalha naval contra um robô.",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn > .front",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn > .front", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "0b7eee98-8c05-47e8-8be3-8d2394591034",
+      "comment": "Aguardar pela apresentação do tabuleiro do jogador.",
+      "command": "waitForElementVisible",
+      "target": "css=table.table-board:not([id^=\"board_ai-\"])",
+      "targets": [],
+      "value": "15000"
+    }, {
+      "id": "b9df9ea2-8a69-4172-bcdb-c7d7a550ab6a",
+      "comment": "Verificar que o tabuleiro do jogador está presente na interface.",
+      "command": "assertElementPresent",
+      "target": "css=table.table-board:not([id^=\"board_ai-\"])",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8dd4dc01-0123-42ef-beca-016c92febe6b",
+      "comment": "Contar o número de linhas do tabuleiro do jogador.",
+      "command": "storeXpathCount",
+      "target": "//table[starts-with(@id,'board_') and not(starts-with(@id,'board_ai-'))]//tr",
+      "targets": [],
+      "value": "numeroLinhas"
+    }, {
+      "id": "0068516d-ed29-4cf9-bb9b-eace7c8dbc8c",
+      "comment": "Verificar que o tabuleiro do jogador possui 10 linhas.",
+      "command": "assert",
+      "target": "numeroLinhas",
+      "targets": [],
+      "value": "10"
+    }, {
+      "id": "5ea1184f-4e17-44fe-852b-83abe229bb01",
+      "comment": "Contar o número de posições do tabuleiro do jogador.",
+      "command": "storeXpathCount",
+      "target": "//table[starts-with(@id,'board_') and not(starts-with(@id,'board_ai-'))]//td",
+      "targets": [],
+      "value": "numeroCelulas"
+    }, {
+      "id": "7d835d1b-2ec6-495a-b91c-c015691cb133",
+      "comment": "Verificar que o tabuleiro do jogador possui 100 posições.",
+      "command": "assert",
+      "target": "numeroCelulas",
+      "targets": [],
+      "value": "100"
+    }, {
+      "id": "48837330-f03c-4f07-b8cd-95979b7a27f0",
+      "comment": "Contar as posições do tabuleiro ocupadas pelos navios do jogador.",
+      "command": "executeScript",
+      "target": "return document.querySelectorAll('table.table-board:not([id^=\"board_ai-\"]) td:is(.qw, .er, .ui, .tz, .op)').length;",
+      "targets": [],
+      "value": "celulasOcupadas"
+    }, {
+      "id": "d4250bee-4053-4347-8760-83a2e9659be5",
+      "comment": "Verificar que os navios do jogador ocupam um total de 17 posições.",
+      "command": "assert",
+      "target": "celulasOcupadas",
+      "targets": [],
+      "value": "17"
+    }, {
+      "id": "423ab9e8-cfce-4a5e-9af7-c3acf101b911",
+      "comment": "Identificar e contar os diferentes navios presentes no tabuleiro do jogador.",
+      "command": "executeScript",
+      "target": "return new Set(Array.from(document.querySelectorAll('table.table-board:not([id^=\"board_ai-\"]) td')).flatMap(td => Array.from(td.classList)).filter(c => [\"qw\",\"er\",\"ui\",\"tz\",\"op\"].includes(c))).size;",
+      "targets": [],
+      "value": "numeroNavios"
+    }, {
+      "id": "898f9441-ac79-469c-a264-0455d8f384c3",
+      "comment": "Verificar que a frota do jogador é constituída por cinco navios.",
+      "command": "assert",
+      "target": "numeroNavios",
+      "targets": [],
+      "value": "5"
+    }]
+  }, {
+    "id": "685ddcd9-8e80-49d8-8cd1-e220a478bb55",
+    "name": "UserStoryTest3",
+    "commands": [{
+      "id": "6d4fde94-c72d-4957-a5e7-2490b74abf32",
+      "comment": "Abrir a página inicial da batalha naval.",
+      "command": "open",
+      "target": "/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "365426e7-e9c3-47d8-8ef7-bf45b96c6011",
+      "comment": "Configurar as dimensões da janela do navegador.",
+      "command": "setWindowSize",
+      "target": "748x692",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "f2966be6-d518-4a82-a24d-064d0e759419",
+      "comment": "Iniciar o jogo da batalha naval contra um robô.",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn > .front",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn > .front", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "6f02c01c-9656-4bc5-83c2-5362c2d7b36f",
+      "comment": "Aguardar pela apresentação do tabuleiro adversário.",
+      "command": "waitForElementVisible",
+      "target": "css=table[id^=\"board_ai-\"]",
+      "targets": [],
+      "value": "15000"
+    }, {
+      "id": "01890ac5-e513-4f0e-ac3b-1e1129a00f73",
+      "comment": "Verificar que o tabuleiro adversário está presente na interface do jogo.",
+      "command": "assertElementPresent",
+      "target": "css=table[id^=\"board_ai-\"]",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d1ccc335-7f5d-4584-8384-f82fb499a93b",
+      "comment": "Contar o número de linhas do tabuleiro adversário.",
+      "command": "storeXpathCount",
+      "target": "//table[starts-with(@id,'board_ai-')]//tr",
+      "targets": [],
+      "value": "numeroLinhas"
+    }, {
+      "id": "772906a5-e321-40a2-ad1e-540c52fca0c4",
+      "comment": "Verificar que o tabuleiro adversário possui 10 linhas.",
+      "command": "assert",
+      "target": "numeroLinhas",
+      "targets": [],
+      "value": "10"
+    }, {
+      "id": "dd23e3ed-b9a0-454a-9875-fd8aecc0bd98",
+      "comment": "Contar o número de posições do tabuleiro adversário.",
+      "command": "storeXpathCount",
+      "target": "//table[starts-with(@id,'board_ai-')]//td",
+      "targets": [],
+      "value": "numeroCelulas"
+    }, {
+      "id": "5d9bf2c9-491b-4a5d-bb7b-acfbe8a8e63b",
+      "comment": "Verificar que o tabuleiro adversário possui 100 posições.",
+      "command": "assert",
+      "target": "numeroCelulas",
+      "targets": [],
+      "value": "100"
+    }, {
+      "id": "2f1bf873-79c9-463e-8d5e-3c70e80310ec",
+      "comment": "Contar as posições do tabuleiro adversário que ainda não foram reveladas.",
+      "command": "storeXpathCount",
+      "target": "//table[starts-with(@id,'board_ai-')]//td[contains(concat(' ',normalize-space(@class),' '),' null ')]",
+      "targets": [],
+      "value": "celulasOcultas"
+    }, {
+      "id": "6925d65b-aec5-4ba5-bd1c-7f149c4d8722",
+      "comment": "Verificar que todas as posições adversárias se encontram inicialmente por revelar.",
+      "command": "assert",
+      "target": "celulasOcultas",
+      "targets": [],
+      "value": "100"
+    }]
+  }, {
+    "id": "6810583d-2214-4d66-8d0c-0c3fd4721252",
+    "name": "UserStoryTest4",
+    "commands": [{
+      "id": "eac1ea08-09bf-4d08-8466-6fb365708717",
+      "comment": "Abrir a página inicial da batalha naval.",
+      "command": "open",
+      "target": "/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "85567ec7-6d5b-4474-97fa-86357c1344f1",
+      "comment": "Configurar as dimensões da janela do navegador.",
+      "command": "setWindowSize",
+      "target": "748x692",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "9cf202b3-5da8-46a0-a38a-c46a1e145189",
+      "comment": "Iniciar o jogo da batalha naval contra um robô.",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn > .front",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn > .front", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f7c48a50-7561-4ac0-bcd6-7015df3db8c9",
+      "comment": "Aguardar pela apresentação do tabuleiro adversário.",
+      "command": "waitForElementVisible",
+      "target": "css=table[id^=\"board_ai-\"]",
+      "targets": [],
+      "value": "15000"
+    }, {
+      "id": "5512fd90-779b-42f5-ad3f-b3f78edf4ece",
+      "comment": "Verificar que o tabuleiro adversário está presente na interface do jogo.",
+      "command": "assertElementPresent",
+      "target": "css=table[id^=\"board_ai-\"]",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "5266747c-92ee-4fbc-bee3-5069c79e8849",
+      "comment": "Inicializar a variável de controlo da destruição de navios adversários.",
+      "command": "store",
+      "target": "0",
+      "targets": [],
+      "value": "navioDestruido"
+    }, {
+      "id": "5d7b42c4-e27d-44e2-83ca-f59341f7012c",
+      "comment": "Repetir os disparos enquanto nenhum navio adversário tiver sido destruído.",
+      "command": "while",
+      "target": "${navioDestruido} == 0",
+      "targets": [],
+      "value": "100"
+    }, {
+      "id": "8b2b54ef-6e7d-4f77-b678-11c64f0e4d5a",
+      "comment": "Aguardar pelo turno do jogador antes de efetuar um disparo.",
+      "command": "waitForElementVisible",
+      "target": "xpath=//*[normalize-space(text())='Attack your opponent!']",
+      "targets": [],
+      "value": "30000"
+    }, {
+      "id": "7ed3a212-ce27-4679-b566-bcc4259e4c02",
+      "comment": "Selecionar uma posição ainda não revelada, dando prioridade às posições adjacentes a navios atingidos.",
+      "command": "executeScript",
+      "target": " const board = document.querySelector(     'table[id^=\"board_ai-\"]' );  const cells = [...board.querySelectorAll('td.null')];  function score(td) {     const m = td.className.match(/cell-(\\d+)-(\\d+)/);     const r = Number(m[1]);     const c = Number(m[2]);      let points = (r + c) % 2 === 0 ? 2 : 0;      for (const [dr, dc] of [         [1, 0], [-1, 0], [0, 1], [0, -1]     ]) {         const neighbor = board.querySelector(             `.cell-${r + dr}-${c + dc}`         );          if (             neighbor &&             neighbor.matches('.qw, .er, .ui, .tz, .op') &&             !neighbor.querySelector('img.is-destroyed')         ) {             points += 10;         }     }      return points + Math.random(); }  const target = cells     .map(td => ({td, score: score(td)}))     .sort((a, b) => b.score - a.score)[0].td;  return target.className.match(/cell-\\d+-\\d+/)[0];",
+      "targets": [],
+      "value": "posicaoDisparo"
+    }, {
+      "id": "5843ddc6-8c0b-4d6c-88c9-fe7c700d6652",
+      "comment": "Efetuar um disparo na posição selecionada do tabuleiro adversário.",
+      "command": "click",
+      "target": "css=table[id^=\"board_ai-\"] td.${posicaoDisparo}",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "22905712-43b1-4e68-8aa1-cdb598dfe62f",
+      "comment": "Aguardar pela atualização do estado do tabuleiro após o disparo.",
+      "command": "pause",
+      "target": "2000",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "752ca7ec-0418-4cb9-a591-12f27b000f43",
+      "comment": "Verificar se existem indicadores de destruição de navios no tabuleiro adversário.",
+      "command": "executeScript",
+      "target": "return document.querySelectorAll('table[id^=\"board_ai-\"] img.skull.is-destroyed').length;",
+      "targets": [],
+      "value": "navioDestruido"
+    }, {
+      "id": "3b6af252-82cb-4a49-a154-8996dd44bba3",
+      "comment": "Terminar o ciclo de disparos quando for detetado um navio destruído ou atingido o limite de repetições.",
+      "command": "end",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "c48b6db1-e534-4f89-b07d-aeea49ead6ff",
+      "comment": "Verificar que a destruição de um navio adversário é representada pelo símbolo de uma caveira.",
+      "command": "assertElementPresent",
+      "target": "css=table[id^=\"board_ai-\"] img.skull.is-destroyed",
+      "targets": [],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "57188667-8e8e-43ad-a543-e2a3b3006ba9",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["64731d3f-6965-49cc-b216-5683aa5bfbdb", "7d48281f-cb0c-44a8-a8e0-00c4e25df880", "685ddcd9-8e80-49d8-8cd1-e220a478bb55", "6810583d-2214-4d66-8d0c-0c3fd4721252"]
+  }],
+  "urls": ["https://papergames.io/"],
+  "plugins": []
+}
