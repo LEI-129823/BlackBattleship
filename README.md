@@ -4,7 +4,9 @@ Engenharia de Software — Ficha laboratorial nº 5 (LEI/LEI-PL/LETI 2026/2027)
 
 ## Vídeos de Demonstração
 
+Nota: como ainda faltaram features por elementos do grupo, gravamos os seguintes vídeos individuais, para os alunos que já implementaram as suas respetivas features:
 João Dimitry Tassano Rebelo (LEI-131056): https://youtu.be/p3Dt4JdVMWg
+Pedro Luís de Almeida Victor (LEI-129823): https://youtu.be/l3fHk-r6K5g
 
 ## Grupo
 
