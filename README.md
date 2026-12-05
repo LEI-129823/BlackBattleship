@@ -2,6 +2,10 @@
 
 Engenharia de Software — Ficha laboratorial nº 5 (LEI/LEI-PL/LETI 2026/2027)
 
+## Vídeos de Demonstração
+
+João Dimitry Tassano Rebelo (LEI-131056): https://youtu.be/p3Dt4JdVMWg
+
 ## Grupo
 
 | Nome | Número | GitHub |
