@@ -19,9 +19,6 @@ public class UserStory2 extends BasePage {
     /** Localizador das duas grelhas da sala de jogo. */
     protected static final By BOARDS = By.cssSelector("table.table-board");
 
-    @FindBy(xpath = "//button[contains(normalize-space(.),'Play vs robot')]")
-    private WebElement playVsRobotButton;
-
     private final UserStory1 nickname;
 
     /**
@@ -42,7 +39,15 @@ public class UserStory2 extends BasePage {
         nickname.typeNickname(nick);
         nickname.confirmNickname();
         pause(1000);
-        wait.until(ExpectedConditions.elementToBeClickable(playVsRobotButton)).click();
+        // Depois do nickname o jogo pode arrancar logo; só se ainda estiver na página
+        // principal é que é preciso voltar a carregar em "Play vs robot".
+        if (!driver.getCurrentUrl().contains("/r/")) {
+            List<WebElement> buttons = driver.findElements(
+                    By.xpath("//button[contains(normalize-space(.),'Play vs robot')]"));
+            if (!buttons.isEmpty()) {
+                buttons.get(0).click();
+            }
+        }
         wait.until(ExpectedConditions.urlContains("/r/"));
         wait.until(d -> d.findElements(BOARDS).size() == 2);
     }
