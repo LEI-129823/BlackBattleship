@@ -18,6 +18,36 @@ Daniel Filipe Menezes Pires dos Santos (LEI-131591): https://youtu.be/cc-Fgb34tP
 | João Dimitry | 131056 | [LEI-131056](https://github.com/LEI-131056) |
 | Daniel Santos | 131591 | [Santos-ISCTE](https://github.com/LEI-131591) |
 
+## Scrum Product Backlog
+
+Product backlog do jogo [Battleship Online](https://papergames.io/en/battleship), em user stories numeradas, obtido a partir da consulta direta das páginas do jogo.
+
+| ID | User story | Prioridade |
+|----|------------|------------|
+| PB1 | Como visitante, quero consultar as regras do jogo na página inicial, para saber como se joga antes de começar. | Alta |
+| PB2 | Como jogador, quero escolher um nickname antes de jogar, para ser identificado pelos adversários. | Alta |
+| PB3 | Como jogador, quero jogar uma partida contra o robô, para treinar sem precisar de outra pessoa. | Alta |
+| PB4 | Como jogador, quero jogar com um amigo através de um link de convite, para jogar com quem conheço. | Alta |
+| PB5 | Como jogador, quero jogar online com um adversário aleatório, para encontrar partidas a qualquer momento. | Alta |
+| PB6 | Como jogador, quero ver o meu tabuleiro 10×10 com a frota já posicionada, para acompanhar o estado dos meus navios. | Alta |
+| PB7 | Como jogador, quero ver o tabuleiro do adversário com os navios ocultos, para escolher onde disparar. | Alta |
+| PB8 | Como jogador, quero disparar sobre uma célula do tabuleiro adversário na minha vez, para tentar atingir os navios. | Alta |
+| PB9 | Como jogador, quero saber se o meu disparo foi água, acerto ou navio afundado, para planear a jogada seguinte. | Alta |
+| PB10 | Como jogador, quero saber quando é a minha vez de jogar, para respeitar os turnos. | Alta |
+| PB11 | Como jogador, quero ser informado de que ganhei ou perdi quando todos os navios de um lado forem afundados, para saber o resultado. | Alta |
+| PB12 | Como visitante, quero ver na página inicial os modos de jogo disponíveis, para escolher como jogar. | Média |
+| PB13 | Como visitante, quero ver o ranking dos melhores jogadores na página inicial, para conhecer os jogadores de topo. | Média |
+| PB14 | Como visitante, quero consultar o ranking completo, para ver a minha posição e a dos outros jogadores. | Média |
+| PB15 | Como organizador, quero criar um torneio, para organizar campeonatos com vários jogadores. | Média |
+| PB16 | Como organizador, quero consultar os meus torneios, para gerir os campeonatos que criei. | Média |
+| PB17 | Como visitante, quero iniciar sessão ou registar-me, para guardar o meu progresso e a minha pontuação. | Média |
+| PB18 | Como visitante, quero aceder à loja, para ver os artigos disponíveis para personalizar a minha conta. | Baixa |
+| PB19 | Como visitante, quero mudar para outro jogo da plataforma através do menu, para experimentar outros jogos. | Baixa |
+| PB20 | Como responsável de uma equipa, quero consultar os preços do plano Gruppo, para usar os jogos em reuniões online. | Baixa |
+| PB21 | Como visitante, quero recusar o consentimento de cookies, para não partilhar os meus dados pessoais. | Baixa |
+| PB22 | Como jogador, quero remover os anúncios, para jogar sem interrupções. | Baixa |
+| PB23 | Como jogador, quero instalar a aplicação móvel a partir da página inicial, para jogar no telemóvel. | Baixa |
+
 ## User Stories selecionadas e cenários de teste
 
 ### 1 - Consultar as regras do jogo (131056)
@@ -197,3 +227,63 @@ Testes: `PlayOnlineTest` (Selenium) e `PlayOnlineSelenideTest` (Selenide). [Issu
 **Âmbito do teste.** Valida a navegação para a página do ranking; a validação dos dados da classificação depende do conteúdo disponibilizado pela página de destino.
 
 Testes: `FullRankingTest` (Selenium) e `FullRankingSelenideTest` (Selenide). [Issue #15](https://github.com/LEI-129823/BlackBattleship/issues/15)
+
+
+### 13 — Aceder à loja (124708)
+
+**Pré-condição.** O visitante abriu a página inicial do Battleship.
+
+**Passos de teste**
+
+1. Localizar a ligação "Shop" no menu lateral.
+2. Selecionar essa ligação.
+3. Verificar que a página da loja é aberta.
+
+**Resultado esperado.** O browser navega para a loja (`/shop`) e o título da página é "Online Shop - papergames.io".
+
+Testes: `UserStory13Test` (Selenium).
+
+### 14 — Mudar para outro jogo da plataforma (124708)
+
+**Pré-condição.** O visitante abriu a página inicial do Battleship.
+
+**Passos de teste**
+
+1. Localizar a ligação "Tic Tac Toe" no menu "Games".
+2. Selecionar essa ligação.
+3. Verificar que a página do jogo Tic Tac Toe é aberta.
+
+**Resultado esperado.** O browser navega para `/tic-tac-toe` e a página apresenta o título "Play Tic Tac Toe Online".
+
+Testes: `UserStory14Test` (Selenium).
+
+### 15 — Consultar os preços do plano Gruppo (124708)
+
+**Pré-condição.** O visitante abriu a página inicial do Battleship.
+
+**Passos de teste**
+
+1. Localizar a ligação "Pricing" no menu "Gruppo".
+2. Selecionar essa ligação.
+3. Verificar que a página de preços do Gruppo é aberta.
+
+**Resultado esperado.** O browser navega para `/pricing/gruppo` e a página apresenta o título "Gruppo".
+
+Testes: `UserStory15Test` (Selenium).
+
+### 16 — Abrir o formulário de login (124708)
+
+**Pré-condição.** O visitante abriu a página inicial do Battleship e não tem sessão iniciada.
+
+**Passos de teste**
+
+1. Selecionar o botão "Login".
+2. Verificar que o diálogo de login é apresentado com o título "Welcome back!".
+3. Fechar o diálogo no botão X.
+4. Verificar que o diálogo deixa de estar visível.
+
+**Resultado esperado.** O diálogo de login abre e fecha corretamente.
+
+**Âmbito do teste.** Valida a abertura e o fecho do diálogo, não introduz credenciais nem inicia sessão.
+
+Testes: `UserStory16Test` (Selenium).
