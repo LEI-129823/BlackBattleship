@@ -131,3 +131,68 @@ Testes: `FireShotTest` (Selenide, suite 129823) e `UserStory3Test` (Selenium). [
 **Resultado esperado.** A página inicial apresenta os modos de jogo e o ranking.
 
 Testes: `HomePageModesTest` (Selenide, suite 129823) e `UserStory4Test` (Selenium). [Issue #10](https://github.com/LEI-129823/BlackBattleship/issues/10)
+
+### 9 — Jogar com um amigo (131591)
+
+**Pré-condição.** O visitante abriu a página inicial do Battleship.
+
+**Passos de teste**
+
+1. Localizar a opção "Play with a friend".
+2. Selecionar essa opção.
+3. Verificar se ocorre uma transição observável para o fluxo de jogo com um amigo.
+
+**Resultado esperado.** A seleção inicia o fluxo de jogo com um amigo e apresenta o respetivo destino ou diálogo.
+
+**Âmbito do teste.** Valida a entrada no fluxo, não confirma que foi criado um convite ou que um segundo jogador entrou na sala.
+
+Testes: `PlayWithFriendTest` (Selenium) e `PlayWithFriendSelenideTest` (Selenide). [Issue #15](https://github.com/LEI-129823/BlackBattleship/issues/15)
+
+### 10 — Criar um torneio (131591)
+
+**Pré-condição.** O visitante abriu a página inicial do Battleship.
+
+**Passos de teste**
+
+1. Localizar a opção "Create tournament".
+2. Selecionar essa opção.
+3. Verificar se é apresentada a página de criação de torneios.
+4. Confirmar que a página apresenta o título "Tournament creation".
+
+**Resultado esperado.** É aberta a página de criação de torneios.
+
+**Âmbito do teste.** Valida a abertura da página, não submete o formulário nem confirma a criação efetiva de um torneio.
+
+Testes: `CreateTournamentTest` (Selenium) e `CreateTournamentSelenideTest` (Selenide). [Issue #15](https://github.com/LEI-129823/BlackBattleship/issues/15)
+
+### 11 — Jogar online (131591)
+
+**Pré-condição.** O visitante abriu a página inicial do Battleship.
+
+**Passos de teste**
+
+1. Localizar a opção "Play online".
+2. Selecionar essa opção.
+3. Verificar se ocorre uma transição observável para o fluxo de jogo online.
+
+**Resultado esperado.** A seleção inicia o fluxo de matchmaking online e apresenta o respetivo destino ou diálogo.
+
+**Âmbito do teste.** Valida a entrada no fluxo, não confirma que o matchmaking encontrou um adversário ou iniciou uma partida.
+
+Testes: `PlayOnlineTest` (Selenium) e `PlayOnlineSelenideTest` (Selenide). [Issue #15](https://github.com/LEI-129823/BlackBattleship/issues/15)
+
+### 12 — Consultar o ranking completo (131591)
+
+**Pré-condição.** O visitante abriu a página inicial do Battleship.
+
+**Passos de teste**
+
+1. Localizar a secção do ranking na página inicial.
+2. Selecionar a ligação "See all".
+3. Verificar se o browser navega para a página do ranking completo.
+
+**Resultado esperado.** O browser navega para a rota de ranking (`/t/`).
+
+**Âmbito do teste.** Valida a navegação para a página do ranking; a validação dos dados da classificação depende do conteúdo disponibilizado pela página de destino.
+
+Testes: `FullRankingTest` (Selenium) e `FullRankingSelenideTest` (Selenide). [Issue #15](https://github.com/LEI-129823/BlackBattleship/issues/15)
