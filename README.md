@@ -8,6 +8,7 @@ Nota: como ainda faltaram features por elementos do grupo, gravamos os seguintes
 João Dimitry Tassano Rebelo (LEI-131056): https://youtu.be/p3Dt4JdVMWg
 Pedro Luís de Almeida Victor (LEI-129823): https://youtu.be/l3fHk-r6K5g
 Daniel Filipe Menezes Pires dos Santos (LEI-131591): https://youtu.be/cc-Fgb34tPw
+José Luis da Silva Cardoso (LEI-124708) https://youtu.be/KDzZOekSsjY
 
 ## Grupo
 
