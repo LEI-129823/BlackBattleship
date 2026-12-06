@@ -6,13 +6,6 @@ on:
   pull_request:
     branches: [ "main" ]
 
-concurrency:
-  group: maven-tests-131591-${{ github.ref }}
-  cancel-in-progress: true
-
-permissions:
-  contents: write
-
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -30,19 +23,6 @@ jobs:
       - name: Generate Allure HTML report
         if: always()
         run: mvn --batch-mode allure:report
-      - name: Archive dated Allure report in repository
-        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/selenium-selenide-131591'
-        run: |
-          report_dir="reports/TestSuite_131591_$(date -u +%Y%m%d)"
-          mkdir -p "$report_dir"
-          cp -a target/site/allure-maven-plugin/. "$report_dir/"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$report_dir"
-          if ! git diff --cached --quiet; then
-            git commit -m "docs: archive Allure report [skip ci]"
-            git push
-          fi
       - name: Upload Allure results
         if: always()
         uses: actions/upload-artifact@v4
