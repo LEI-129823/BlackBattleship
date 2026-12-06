@@ -1,0 +1,219 @@
+{
+  "id": "8ca72c3c-575c-475f-8192-c7010ace082a",
+  "version": "2.0",
+  "name": "TestSuite_124708",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [{
+    "id": "1a2a2646-4449-4408-9559-966547d50b00",
+    "name": "UserStoryTest13",
+    "commands": [{
+      "id": "c0202533-59c1-448c-98c0-02fd4c116fe7",
+      "comment": "Abri a página inicial do Battleship",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "915e5b8e-ed76-4dcf-b32e-3c712b3a408a",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "1171x692",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d2caa02e-609f-494e-83a0-20acadda1c23",
+      "comment": "Cliquei em \"Shop\" no menu",
+      "command": "click",
+      "target": "linkText=Shop",
+      "targets": [
+        ["linkText=Shop", "linkText"],
+        ["css=.cdk-focused", "css:finder"],
+        ["xpath=//a[contains(@href, '/en/shop')]", "xpath:href"],
+        ["xpath=//li[2]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Shop')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "0efd1b1b-ce49-413f-9474-064f15c8c468",
+      "comment": "Scroll na página",
+      "command": "runScript",
+      "target": "window.scrollTo(0,0)",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b4cceb5c-4da5-4caf-84d6-fdbdd8b969ca",
+      "comment": "Verifiquei que abriu a loja",
+      "command": "verifyTitle",
+      "target": "Online Shop - papergames.io",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "261108c4-ce67-4ffc-ac1d-c262c4f5be97",
+    "name": "UserStoryTest14",
+    "commands": [{
+      "id": "7abaa775-7689-4e16-b50d-609f0724574b",
+      "comment": "Abri a página inicial do Battleship",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b577b1b1-8648-4478-98c8-b93923264676",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "1171x692",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "cf5da407-620f-41c3-8f3d-96c99b8d8116",
+      "comment": "Cliquei em \"Tic Tac Toe\" no menu Games",
+      "command": "click",
+      "target": "linkText=Tic Tac Toe",
+      "targets": [
+        ["linkText=Tic Tac Toe", "linkText"],
+        ["css=.cdk-focused", "css:finder"],
+        ["xpath=//a[contains(@href, '/en/tic-tac-toe')]", "xpath:href"],
+        ["xpath=//ul[3]/li[2]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Tic Tac Toe')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "ae39f5b7-90ad-4abc-8dd1-5db11a8aabfd",
+      "comment": "Movi o mouse para o texto",
+      "command": "mouseOver",
+      "target": "css=.collapse-switch",
+      "targets": [
+        ["css=.collapse-switch", "css:finder"],
+        ["xpath=//button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "fc7a7778-a7f2-4aa9-85c6-d5b0bf65e4af",
+      "comment": "Verifiquei que a página do jogo Tic Tac Toe foi aberta",
+      "command": "verifyText",
+      "target": "css=.h3",
+      "targets": [
+        ["css=.h3", "css:finder"],
+        ["xpath=//h1", "xpath:position"],
+        ["xpath=//h1[contains(.,'Play Tic Tac Toe Online')]", "xpath:innerText"]
+      ],
+      "value": "Play Tic Tac Toe Online"
+    }]
+  }, {
+    "id": "5f76ba36-4242-4087-9f81-eb84d0345990",
+    "name": "UserStoryTest15",
+    "commands": [{
+      "id": "336a46da-df76-40b2-83ed-c9a37e518dec",
+      "comment": "Abri a página inicial do Battleship",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "e02ad89d-70fe-4f08-b8d3-03b6b1502cd9",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "1171x692",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "95ab8056-687c-4ff5-b85f-c2a9c158b6a4",
+      "comment": "Cliquei em \"Pricing\" no menu Gruppo",
+      "command": "click",
+      "target": "linkText=Pricing",
+      "targets": [
+        ["linkText=Pricing", "linkText"],
+        ["css=.cdk-focused", "css:finder"],
+        ["xpath=//a[contains(@href, '/en/pricing/gruppo')]", "xpath:href"],
+        ["xpath=//li[3]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Pricing')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "99055ac8-188f-48d3-bf15-1f322e509d49",
+      "comment": "Verifiquei que a página de preços do Gruppo foi aberta",
+      "command": "verifyText",
+      "target": "css=.text-center > .h2",
+      "targets": [
+        ["css=.text-center > .h2", "css:finder"],
+        ["xpath=//h2", "xpath:position"],
+        ["xpath=//h2[contains(.,'Gruppo')]", "xpath:innerText"]
+      ],
+      "value": "Gruppo"
+    }]
+  }, {
+    "id": "8fb6d77b-dacc-4393-be2c-d7eff9f55963",
+    "name": "UserStoryTest16",
+    "commands": [{
+      "id": "a89640ad-84a2-4998-9454-61fe3e9dfa6d",
+      "comment": "Abri a página inicial do Battleship",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "afda4f9c-2d80-4b64-8ac7-2dbe5eb3ccfa",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "1171x692",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "26d7c11c-7f4b-4a07-b990-aaab359fc27b",
+      "comment": "Cliquei no botão \"Login\"",
+      "command": "click",
+      "target": "css=.btn-outline-dark",
+      "targets": [
+        ["css=.btn-outline-dark", "css:finder"],
+        ["xpath=//span/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Login')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "6a76557e-d3fb-421a-93a0-7bf70850d89f",
+      "comment": "Verifiquei que o diálogo de login foi aberto",
+      "command": "verifyText",
+      "target": "css=.fs-5",
+      "targets": [
+        ["css=.fs-5", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-sign-up-dialog/app-dialog-layout/div/header/h2", "xpath:idRelative"],
+        ["xpath=//header/h2", "xpath:position"],
+        ["xpath=//h2[contains(.,'Welcome back!')]", "xpath:innerText"]
+      ],
+      "value": "Welcome back!"
+    }, {
+      "id": "9a23d138-b1ff-42ae-98f5-731213253072",
+      "comment": "Movi o rato para fechar o modal",
+      "command": "mouseOver",
+      "target": "css=.dialog-close .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.dialog-close .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-sign-up-dialog/app-dialog-layout/div/header/div/button/span[3]", "xpath:idRelative"],
+        ["xpath=//div/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "6ba9256e-d35a-46dc-9e54-ea237ca88dd5",
+      "comment": "Fechei o diálogo de login",
+      "command": "click",
+      "target": "css=.dialog-close",
+      "targets": [
+        ["css=.cdk-focused > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-sign-up-dialog/app-dialog-layout/div/header/div/button/span[3]", "xpath:idRelative"],
+        ["xpath=//div/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "a8f7e397-d05f-4fa6-ae4b-393c39c00def",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["1a2a2646-4449-4408-9559-966547d50b00", "261108c4-ce67-4ffc-ac1d-c262c4f5be97", "5f76ba36-4242-4087-9f81-eb84d0345990", "8fb6d77b-dacc-4393-be2c-d7eff9f55963"]
+  }],
+  "urls": [],
+  "plugins": []
+}
