@@ -1,0 +1,147 @@
+{
+  "id": "131591b5-0000-4000-8000-000000000001",
+  "version": "2.0",
+  "name": "TestSuite_131591",
+  "url": "https://papergames.io",
+  "tests": [
+    {
+      "id": "131591b5-0000-4000-8000-000000000009",
+      "name": "US9_PlayWithFriendOption",
+      "commands": [
+        {
+          "id": "131591c1-0000-4000-8000-000000000001",
+          "comment": "Abrir a página inicial",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c1-0000-4000-8000-000000000002",
+          "comment": "Definir janela",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c1-0000-4000-8000-000000000003",
+          "comment": "Verificar opção Play with a friend",
+          "command": "verifyElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Play with a friend')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "131591b5-0000-4000-8000-000000000010",
+      "name": "US10_CreateTournamentOption",
+      "commands": [
+        {
+          "id": "131591c2-0000-4000-8000-000000000001",
+          "comment": "Abrir a página inicial",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c2-0000-4000-8000-000000000002",
+          "comment": "Definir janela",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c2-0000-4000-8000-000000000003",
+          "comment": "Verificar opção Create tournament",
+          "command": "verifyElementPresent",
+          "target": "css=a[href*='create-tournament?game=Battleships']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "131591b5-0000-4000-8000-000000000011",
+      "name": "US11_PlayOnlineOption",
+      "commands": [
+        {
+          "id": "131591c3-0000-4000-8000-000000000001",
+          "comment": "Abrir a página inicial",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c3-0000-4000-8000-000000000002",
+          "comment": "Definir janela",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c3-0000-4000-8000-000000000003",
+          "comment": "Verificar opção Play online",
+          "command": "verifyElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Play online')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "131591b5-0000-4000-8000-000000000012",
+      "name": "US12_FullRankingOption",
+      "commands": [
+        {
+          "id": "131591c4-0000-4000-8000-000000000001",
+          "comment": "Abrir a página inicial",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c4-0000-4000-8000-000000000002",
+          "comment": "Definir janela",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c4-0000-4000-8000-000000000003",
+          "comment": "Verificar ligação See all do ranking",
+          "command": "verifyElementPresent",
+          "target": "css=a.btn-link[href*='/t/']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "131591b5-0000-4000-8000-000000000099",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "131591b5-0000-4000-8000-000000000009",
+        "131591b5-0000-4000-8000-000000000010",
+        "131591b5-0000-4000-8000-000000000011",
+        "131591b5-0000-4000-8000-000000000012"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/"
+  ],
+  "plugins": []
+}
