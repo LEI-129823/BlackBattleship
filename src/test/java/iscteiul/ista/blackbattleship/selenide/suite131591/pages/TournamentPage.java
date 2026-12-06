@@ -3,23 +3,17 @@ package iscteiul.ista.blackbattleship.selenide.suite131591.pages;
 import com.codeborne.selenide.SelenideElement;
 import org.openqa.selenium.support.FindBy;
 
+import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 
-/**
- * Page Object Factory para a página de criação de torneios.
- */
+/** Page Object Factory para o destino de criação de torneios. */
 public class TournamentPage {
+    @FindBy(css = "h1")
+    private SelenideElement heading;
 
-    @FindBy(css = "form")
-    private SelenideElement form;
-
-    /**
-     * Confirma que o formulário de criação de torneio está visível.
-     *
-     * @return este Page Object
-     */
-    public TournamentPage formVisible() {
-        form.shouldBe(visible);
+    /** @return este Page Object após confirmar o título da página de torneios */
+    public TournamentPage titleVisible() {
+        heading.shouldBe(visible).shouldHave(text("Tournament"));
         return this;
     }
 }

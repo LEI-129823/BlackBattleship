@@ -1,6 +1,7 @@
 package iscteiul.ista.blackbattleship.selenium.tests;
 
 import iscteiul.ista.blackbattleship.selenium.pages.LobbyPage;
+import iscteiul.ista.blackbattleship.selenium.pages.RankingPage;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -11,7 +12,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Teste Selenium da ligação para o ranking completo. */
+/** Testes Selenium da US12 — abrir o ranking completo. */
 class FullRankingTest {
     private WebDriver driver;
 
@@ -30,10 +31,12 @@ class FullRankingTest {
     }
 
     @Test
-    @DisplayName("A página inicial disponibiliza a ligação See all do ranking")
-    void seeAllRankingVisible() {
-        LobbyPage page = new LobbyPage(driver);
-        page.open();
-        assertTrue(page.rankingSeeAllVisible());
+    @DisplayName("US12: a ligação See all abre o destino do ranking")
+    void fullRankingPageOpens() {
+        LobbyPage lobby = new LobbyPage(driver).open();
+        assertTrue(lobby.rankingSeeAllVisible(), "A ligação deve estar visível antes da seleção");
+        assertTrue(lobby.clickRankingSeeAll(), "A seleção deve produzir uma transição observável");
+        assertTrue(new RankingPage(driver).rankingDestinationLoaded(),
+                "Deve ser apresentada a rota de ranking");
     }
 }

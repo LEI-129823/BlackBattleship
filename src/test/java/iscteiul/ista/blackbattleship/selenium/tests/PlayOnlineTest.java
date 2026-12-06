@@ -1,6 +1,7 @@
 package iscteiul.ista.blackbattleship.selenium.tests;
 
 import iscteiul.ista.blackbattleship.selenium.pages.LobbyPage;
+import iscteiul.ista.blackbattleship.selenium.pages.OnlineGamePage;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -11,7 +12,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Teste Selenium da opção de jogar online. */
+/** Testes Selenium da US11 — aceder à opção de jogo online. */
 class PlayOnlineTest {
     private WebDriver driver;
 
@@ -30,10 +31,11 @@ class PlayOnlineTest {
     }
 
     @Test
-    @DisplayName("A página inicial apresenta a opção Play online")
-    void playOnlineOptionVisible() {
-        LobbyPage page = new LobbyPage(driver);
-        page.open();
-        assertTrue(page.playOnlineVisible());
+    @DisplayName("US11: selecionar jogar online inicia a transição do lobby")
+    void playOnlineStartsFlow() {
+        LobbyPage lobby = new LobbyPage(driver).open();
+        assertTrue(lobby.playOnlineVisible(), "A opção deve estar visível antes da seleção");
+        assertTrue(lobby.clickPlayOnline(), "A seleção deve produzir uma transição observável");
+        assertTrue(new OnlineGamePage(driver).pageBodyVisible(), "O destino deve apresentar conteúdo");
     }
 }

@@ -1,12 +1,21 @@
 package iscteiul.ista.blackbattleship.selenium.pages;
+
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import java.time.Duration;
-/** Page Object do fluxo de jogar com um amigo; valida apenas elementos observáveis. */
+
+/** Page Object do destino apresentado ao selecionar jogar com um amigo. */
 public class PlayWithFriendPage {
- private final WebDriver driver;
- public PlayWithFriendPage(WebDriver driver){this.driver=driver;}
- public boolean pageChangedFromLobby(String lobbyUrl){new WebDriverWait(driver, Duration.ofSeconds(10)).until(d->!d.getCurrentUrl().equals(lobbyUrl));return !driver.getCurrentUrl().equals(lobbyUrl);}
- public boolean hasVisibleBody(){return driver.findElement(By.tagName("body")).isDisplayed();}
+    private final WebDriver driver;
+
+    public PlayWithFriendPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    /** @return true quando o documento de destino está carregado */
+    public boolean hasVisibleBody() {
+        return new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(d -> d.findElement(By.tagName("body")).isDisplayed());
+    }
 }

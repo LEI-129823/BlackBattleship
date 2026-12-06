@@ -1,6 +1,7 @@
 package iscteiul.ista.blackbattleship.selenium.tests;
 
 import iscteiul.ista.blackbattleship.selenium.pages.LobbyPage;
+import iscteiul.ista.blackbattleship.selenium.pages.TournamentPage;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -11,7 +12,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Teste Selenium do acesso ao fluxo de criação de torneio. */
+/** Testes Selenium da US10 — aceder à criação de torneios. */
 class CreateTournamentTest {
     private WebDriver driver;
 
@@ -30,10 +31,12 @@ class CreateTournamentTest {
     }
 
     @Test
-    @DisplayName("A página inicial apresenta a opção de criar torneio")
-    void createTournamentOptionVisible() {
-        LobbyPage page = new LobbyPage(driver);
-        page.open();
-        assertTrue(page.createTournamentVisible());
+    @DisplayName("US10: a ligação abre a página de criação de torneios")
+    void createTournamentPageOpens() {
+        LobbyPage lobby = new LobbyPage(driver).open();
+        assertTrue(lobby.createTournamentVisible(), "A ligação deve estar visível antes da seleção");
+        assertTrue(lobby.clickCreateTournament(), "A seleção deve produzir uma transição observável");
+        assertTrue(new TournamentPage(driver).hasLoadedDestination(),
+                "Deve ser apresentada a página de criação de torneios");
     }
 }

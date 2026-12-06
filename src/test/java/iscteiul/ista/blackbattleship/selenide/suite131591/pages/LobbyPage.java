@@ -2,81 +2,96 @@ package iscteiul.ista.blackbattleship.selenide.suite131591.pages;
 
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
+import java.time.Duration;
+import org.openqa.selenium.By;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 /**
  * Page Object Factory da página inicial do PaperGames Battleship.
- * Contém os elementos e operações disponíveis no lobby.
+ * Encapsula os quatro controlos e as respetivas interações.
  */
 public class LobbyPage {
-
     public static final String URL = "https://papergames.io/en/battleship";
 
     @FindBy(xpath = "//button[contains(normalize-space(.),'Play with a friend')]")
     private SelenideElement playWithFriend;
 
-    @FindBy(css = "a[href*='create-tournament?game=Battleships']")
+    @FindBy(xpath = "//a[contains(@href,'create-tournament') and contains(.,'Create tournament')]")
     private SelenideElement createTournament;
 
     @FindBy(xpath = "//button[contains(normalize-space(.),'Play online')]")
     private SelenideElement playOnline;
 
-    @FindBy(css = "a.btn-link[href*='/t/']")
+    @FindBy(xpath = "//a[contains(@href,'/t/') and normalize-space(.)='See all']")
     private SelenideElement rankingSeeAll;
 
-    /**
-     * Abre a página inicial e devolve o respetivo Page Object.
-     *
-     * @return página inicial do jogo
-     */
+    /** @return Page Object inicial após abrir e aguardar o lobby */
     public static LobbyPage open() {
-        return Selenide.open(URL, LobbyPage.class);
+        LobbyPage page = Selenide.open(URL, LobbyPage.class);
+        page.playWithFriend.shouldBe(visible);
+        return page;
     }
 
-    /** @return este Page Object, depois de confirmar a opção de jogar com amigo */
+    /** @return este Page Object após verificar a opção de jogar com amigo */
     public LobbyPage friendOptionVisible() {
         playWithFriend.shouldBe(visible);
         return this;
     }
 
-    /** @return este Page Object, depois de confirmar a opção de criar torneio */
+    /** @return este Page Object após verificar a ligação de criação de torneio */
     public LobbyPage createTournamentVisible() {
         createTournament.shouldBe(visible);
         return this;
     }
 
-    /** @return este Page Object, depois de confirmar a opção de jogar online */
+    /** @return este Page Object após verificar a opção de jogar online */
     public LobbyPage playOnlineVisible() {
         playOnline.shouldBe(visible);
         return this;
     }
 
-    /** @return este Page Object, depois de confirmar a ligação para o ranking completo */
+    /** @return este Page Object após verificar a ligação do ranking */
     public LobbyPage rankingSeeAllVisible() {
         rankingSeeAll.shouldBe(visible);
         return this;
     }
 
-    /** Clica na opção de jogar com um amigo. */
-    public void clickPlayWithFriend() {
-        playWithFriend.shouldBe(visible).click();
+    /**
+     * Executa o clique e aguarda alteração da URL, do conteúdo ou abertura de diálogo.
+     * @param element controlo a selecionar
+     * @return true se a interação produzir uma transição observável
+     */
+    private boolean clickAndWaitForTransition(SelenideElement element) {
+        String previousUrl = getWebDriver().getCurrentUrl();
+        String previousBody = getWebDriver().findElement(By.tagName("body")).getText();
+        element.shouldBe(visible).click();
+        return new WebDriverWait(getWebDriver(), Duration.ofSeconds(15)).until(driver ->
+                !driver.getCurrentUrl().equals(previousUrl)
+                || !driver.findElement(By.tagName("body")).getText().equals(previousBody)
+                || driver.findElements(By.cssSelector("[role='dialog']")).stream().anyMatch(e -> e.isDisplayed()));
     }
 
-    /** Clica na opção de criar um torneio. */
-    public void clickCreateTournament() {
-        createTournament.shouldBe(visible).click();
+    /** Seleciona jogar com um amigo. */
+    public boolean clickPlayWithFriend() {
+        return clickAndWaitForTransition(playWithFriend);
     }
 
-    /** Clica na opção de jogar online. */
-    public void clickPlayOnline() {
-        playOnline.shouldBe(visible).click();
+    /** Abre a página de criação de torneio. */
+    public boolean clickCreateTournament() {
+        return clickAndWaitForTransition(createTournament);
     }
 
-    /** Abre a ligação para consultar o ranking completo. */
-    public void clickRankingSeeAll() {
-        rankingSeeAll.shouldBe(visible).click();
+    /** Seleciona jogar online. */
+    public boolean clickPlayOnline() {
+        return clickAndWaitForTransition(playOnline);
+    }
+
+    /** Abre a ligação See all do ranking. */
+    public boolean clickRankingSeeAll() {
+        return clickAndWaitForTransition(rankingSeeAll);
     }
 }

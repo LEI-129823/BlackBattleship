@@ -1,0 +1,243 @@
+{
+  "id": "131591b5-0000-4000-8000-000000000001",
+  "version": "2.0",
+  "name": "TestSuite_131591",
+  "url": "https://papergames.io",
+  "tests": [
+    {
+      "id": "131591b5-0000-4000-8000-000000000009",
+      "name": "UserStoryTest1",
+      "commands": [
+        {
+          "id": "131591c1-0000-4000-8000-000000000001",
+          "comment": "Abrir a página inicial do Battleship",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c1-0000-4000-8000-000000000002",
+          "comment": "Definir a dimensão da janela do browser",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c1-0000-4000-8000-000000000003",
+          "comment": "Aguardar que a opção Play with a friend esteja presente",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Play with a friend')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c1-0000-4000-8000-000000000004",
+          "comment": "Confirmar que a opção Play with a friend está presente",
+          "command": "verifyElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Play with a friend')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c1-0000-4000-8000-000000000005",
+          "comment": "Selecionar Play with a friend",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.),'Play with a friend')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c1-0000-4000-8000-000000000006",
+          "comment": "Aguardar o documento de destino após a seleção",
+          "command": "waitForElementPresent",
+          "target": "css=body",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "131591b5-0000-4000-8000-000000000010",
+      "name": "UserStoryTest2",
+      "commands": [
+        {
+          "id": "131591c2-0000-4000-8000-000000000001",
+          "comment": "Abrir a página inicial do Battleship",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c2-0000-4000-8000-000000000002",
+          "comment": "Definir a dimensão da janela do browser",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c2-0000-4000-8000-000000000003",
+          "comment": "Aguardar que a opção Create tournament esteja presente",
+          "command": "waitForElementPresent",
+          "target": "xpath=//a[contains(@href,'create-tournament') and contains(.,'Create tournament')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c2-0000-4000-8000-000000000004",
+          "comment": "Confirmar que a opção Create tournament está presente",
+          "command": "verifyElementPresent",
+          "target": "xpath=//a[contains(@href,'create-tournament') and contains(.,'Create tournament')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c2-0000-4000-8000-000000000005",
+          "comment": "Selecionar Create tournament",
+          "command": "click",
+          "target": "xpath=//a[contains(@href,'create-tournament') and contains(.,'Create tournament')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c2-0000-4000-8000-000000000006",
+          "comment": "Aguardar o documento de destino após a seleção",
+          "command": "waitForElementPresent",
+          "target": "css=body",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "131591b5-0000-4000-8000-000000000011",
+      "name": "UserStoryTest3",
+      "commands": [
+        {
+          "id": "131591c3-0000-4000-8000-000000000001",
+          "comment": "Abrir a página inicial do Battleship",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c3-0000-4000-8000-000000000002",
+          "comment": "Definir a dimensão da janela do browser",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c3-0000-4000-8000-000000000003",
+          "comment": "Aguardar que a opção Play online esteja presente",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Play online')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c3-0000-4000-8000-000000000004",
+          "comment": "Confirmar que a opção Play online está presente",
+          "command": "verifyElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Play online')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c3-0000-4000-8000-000000000005",
+          "comment": "Selecionar Play online",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.),'Play online')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c3-0000-4000-8000-000000000006",
+          "comment": "Aguardar o documento de destino após a seleção",
+          "command": "waitForElementPresent",
+          "target": "css=body",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "131591b5-0000-4000-8000-000000000012",
+      "name": "UserStoryTest4",
+      "commands": [
+        {
+          "id": "131591c4-0000-4000-8000-000000000001",
+          "comment": "Abrir a página inicial do Battleship",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c4-0000-4000-8000-000000000002",
+          "comment": "Definir a dimensão da janela do browser",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c4-0000-4000-8000-000000000003",
+          "comment": "Aguardar que a opção See all ranking esteja presente",
+          "command": "waitForElementPresent",
+          "target": "xpath=//a[contains(@href,'/t/') and normalize-space(.)='See all']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c4-0000-4000-8000-000000000004",
+          "comment": "Confirmar que a opção See all ranking está presente",
+          "command": "verifyElementPresent",
+          "target": "xpath=//a[contains(@href,'/t/') and normalize-space(.)='See all']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c4-0000-4000-8000-000000000005",
+          "comment": "Selecionar See all ranking",
+          "command": "click",
+          "target": "xpath=//a[contains(@href,'/t/') and normalize-space(.)='See all']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "131591c4-0000-4000-8000-000000000006",
+          "comment": "Aguardar o documento de destino após a seleção",
+          "command": "waitForElementPresent",
+          "target": "css=body",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "131591b5-0000-4000-8000-000000000099",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "131591b5-0000-4000-8000-000000000009",
+        "131591b5-0000-4000-8000-000000000010",
+        "131591b5-0000-4000-8000-000000000011",
+        "131591b5-0000-4000-8000-000000000012"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/"
+  ],
+  "plugins": []
+}

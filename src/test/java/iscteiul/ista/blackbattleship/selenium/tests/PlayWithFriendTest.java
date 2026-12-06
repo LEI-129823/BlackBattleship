@@ -1,6 +1,7 @@
 package iscteiul.ista.blackbattleship.selenium.tests;
 
 import iscteiul.ista.blackbattleship.selenium.pages.LobbyPage;
+import iscteiul.ista.blackbattleship.selenium.pages.PlayWithFriendPage;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -11,7 +12,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Teste Selenium da opção de jogar com um amigo. */
+/** Testes Selenium da US9 — aceder à opção de jogar com um amigo. */
 class PlayWithFriendTest {
     private WebDriver driver;
 
@@ -30,10 +31,11 @@ class PlayWithFriendTest {
     }
 
     @Test
-    @DisplayName("A página inicial disponibiliza jogar com um amigo")
-    void playWithFriendOptionIsVisible() {
-        LobbyPage page = new LobbyPage(driver);
-        page.open();
-        assertTrue(page.playWithFriendVisible());
+    @DisplayName("US9: selecionar jogar com um amigo inicia a transição do lobby")
+    void playWithFriendStartsFlow() {
+        LobbyPage lobby = new LobbyPage(driver).open();
+        assertTrue(lobby.playWithFriendVisible(), "A opção deve estar visível antes da seleção");
+        assertTrue(lobby.clickPlayWithFriend(), "A seleção deve produzir uma transição observável");
+        assertTrue(new PlayWithFriendPage(driver).hasVisibleBody(), "O destino deve apresentar conteúdo");
     }
 }
