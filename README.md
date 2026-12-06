@@ -8,6 +8,7 @@ Nota: como ainda faltaram features por elementos do grupo, gravamos os seguintes
 João Dimitry Tassano Rebelo (LEI-131056): https://youtu.be/p3Dt4JdVMWg
 Pedro Luís de Almeida Victor (LEI-129823): https://youtu.be/l3fHk-r6K5g
 Daniel Filipe Menezes Pires dos Santos (LEI-131591): https://youtu.be/cc-Fgb34tPw
+José Luís da Silva Cardoso (LEI-124708): https://youtu.be/KDzZOekSsjY
 
 ## Grupo
 
@@ -241,7 +242,7 @@ Testes: `FullRankingTest` (Selenium) e `FullRankingSelenideTest` (Selenide). [Is
 
 **Resultado esperado.** O browser navega para a loja (`/shop`) e o título da página é "Online Shop - papergames.io".
 
-Testes: `UserStory13Test` (Selenium).
+Testes: `ShopSelenideTest` (Selenide, suite 124708) e `UserStory13Test` (Selenium). [Issue #18](https://github.com/LEI-129823/BlackBattleship/issues/18)
 
 ### 14 — Mudar para outro jogo da plataforma (124708)
 
@@ -255,7 +256,7 @@ Testes: `UserStory13Test` (Selenium).
 
 **Resultado esperado.** O browser navega para `/tic-tac-toe` e a página apresenta o título "Play Tic Tac Toe Online".
 
-Testes: `UserStory14Test` (Selenium).
+Testes: `SwitchGameSelenideTest` (Selenide, suite 124708) e `UserStory14Test` (Selenium). [Issue #18](https://github.com/LEI-129823/BlackBattleship/issues/18)
 
 ### 15 — Consultar os preços do plano Gruppo (124708)
 
@@ -269,7 +270,7 @@ Testes: `UserStory14Test` (Selenium).
 
 **Resultado esperado.** O browser navega para `/pricing/gruppo` e a página apresenta o título "Gruppo".
 
-Testes: `UserStory15Test` (Selenium).
+Testes: `GruppoPricingSelenideTest` (Selenide, suite 124708) e `UserStory15Test` (Selenium). [Issue #18](https://github.com/LEI-129823/BlackBattleship/issues/18)
 
 ### 16 — Abrir o formulário de login (124708)
 
@@ -286,4 +287,4 @@ Testes: `UserStory15Test` (Selenium).
 
 **Âmbito do teste.** Valida a abertura e o fecho do diálogo, não introduz credenciais nem inicia sessão.
 
-Testes: `UserStory16Test` (Selenium).
+Testes: `LoginDialogSelenideTest` (Selenide, suite 124708) e `UserStory16Test` (Selenium). [Issue #18](https://github.com/LEI-129823/BlackBattleship/issues/18)
