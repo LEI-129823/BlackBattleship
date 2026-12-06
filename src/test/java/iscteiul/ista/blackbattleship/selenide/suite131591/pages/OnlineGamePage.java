@@ -1,5 +1,5 @@
 
-package iscteiul.ista.blackbattleship.selenide.suite131591.tests;
+package iscteiul.ista.blackbattleship.selenide.suite131591.pages;
 
 import com.codeborne.selenide.SelenideElement;
 import org.openqa.selenium.support.FindBy;
